@@ -1,41 +1,56 @@
 # Basit Faiz Hesaplayıcı Uygulaması
 
-Bu proje, ana para, faiz oranı ve vade süresi verildiğinde basit faiz hesaplaması yapan bir uygulamadır.
+## Proje Özeti
 
-## Özellikler
-- Basit faiz formülü: Faiz = (Ana Para × Oranı × Vade) / 100
-- Toplam tutar hesaplaması
-- Kullanıcı dostu arayüz
-- Python GUI ve Bash Script desteği
+Bu proje, ana para, yıllık faiz oranı ve vade süresi verildiğinde basit faiz ile vade sonu tutarını hesaplayan
+eğitsel bir uygulamadır. Python/Tkinter arayüzü ve Bash betiği içerir.
 
-## Kurulum
+## Temel Özellikler ve Akış
 
-Python sürümü gerekli:
+- Python arayüzü ana para, yıllık faiz oranı (%) ve yıl cinsinden vade alır; faiz ve toplamı gösterir.
+- Bash betiği aynı değerleri terminalden alır ve `bc` ile sonucu hesaplar.
+- Formül: `basit faiz = ana para × oran × vade / 100`; `toplam = ana para + basit faiz`.
+
+## Teknoloji Yığını
+
+- Python 3 ve standart `tkinter` GUI modülü.
+- Bash; basit faiz betiği için `bc` komutu gerekir.
+- Proje genelinde harici API veya veritabanı yoktur; sürüm bağımlılık dosyası bulunmaz.
+
+## Klasör ve Modül Yapısı
+
+- `src/faiz_hesaplayici.py`: Tkinter uygulaması.
+- `simple-interest.sh`: etkileşimli terminal betiği.
+- `LICENSE`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`: lisans ve katkı belgeleri.
+
+## Kurulum ve Çalıştırma
+
+Python/Tkinter arayüzü:
 ```bash
 python3 src/faiz_hesaplayici.py
 ```
 
-Bash betiği kullanımı:
+Bash arayüzü (`bc` kurulu olmalıdır):
 ```bash
 bash simple-interest.sh
 ```
 
-## Kullanım
+## Mimari ve Entegrasyon Notları
 
-1. Ana para miktarını girin (TL)
-2. Yıllık faiz oranını girin (%)
-3. Vade süresini girin (Yıl)
-4. Hesapla butonuna tıklayın veya scripti çalıştırın
-5. Sonuç olarak toplam faiz ve vade sonundaki toplam tutar gösterilir
+Her uygulama girdileri yerel kullanıcı arayüzünden alıp sonucu ekrana yazar; veriler kalıcı olarak saklanmaz.
+Python tarafı geçersiz sayısal girdiler için hata penceresi gösterir.
 
-## Katkıda Bulunma
+## Yol Haritası / Bilinen Kısıtlar
 
-Katkılarınızı, hata raporlarınızı ve önerilerinizi bekliyoruz. Lütfen [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını okuyun.
+- Otomatik test dosyası yoktur; hesaplamayı iki arayüzde aynı girdilerle elle karşılaştırın.
+- Bash betiği `bc` sistem aracına bağlıdır.
+- Proje kaynaklarında TODO/FIXME işaretçisi bulunmadı.
 
-## Davranış Kuralları
+## Doğrulanması Gereken Alanlar
 
-Projeye katılan herkes [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) kurallarına uyacağını kabul eder.
+Desteklenen Python sürümü belirtilmemiştir. Proje [Apache 2.0](LICENSE) lisansı altındadır.
 
-## Lisans
+## Katkı ve Davranış Kuralları
 
-Bu proje [Apache 2.0](LICENSE) lisansı altında yayınlanmıştır.
+Katkı için [CONTRIBUTING.md](CONTRIBUTING.md), topluluk kuralları için
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) dosyasına bakın.
